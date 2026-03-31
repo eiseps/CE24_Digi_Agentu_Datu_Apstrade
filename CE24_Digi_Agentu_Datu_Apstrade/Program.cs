@@ -23,20 +23,20 @@ namespace Agenti
 {
     class Program
     {
-        public class Agenti
+        public class Agenti// klase ar trim īpašībām(objektiem), kas atbilst datu kolonnām: Tips, Nosaukums un Adrese. Šī klase kalpo kā datu modelis, lai saglabātu un apstrādātu informāciju par katru aģentu.
         {
-            public string Tips { get; set; }
+            public string Tips { get; set; }//get un set metodes ļauj lasīt un rakstīt šo īpašību vērtības, kas ir nepieciešams, lai ielādētu datus no CSV datnes un manipulētu ar tiem programmas gaitā.
             public string Nosaukums { get; set; }
             public string Adrese { get; set; }
         }
-        public class DataLoader
+        public class DataLoader// klase kas atbild par datu ielādi no CSV datnes. Šī klase satur vienu statisku metodi LoadData, kas pieņem datnes ceļu kā argumentu un atgriež sarakstu ar Agenti objektiem, kas ir ielādēti no datnes.
         {
             public static List<Agenti> LoadData(string filePath)
             {
                 var agentiList = new List<Agenti>();
                 using (var reader = new StreamReader(filePath))
                 {
-                    // izlaižam pirmo rindu, jo tā satur kolonu nosaukumus
+                    // izlaižam pirmo rindu, jo tā satur kolonu nosaukumus, bet citrezi jāskatās vai šo vajag
                     reader.ReadLine();
                     while (!reader.EndOfStream)
                     {
@@ -44,7 +44,7 @@ namespace Agenti
                         var values = line.Split(';');// citreiz varētu būt komats atkarībā no datu formāta
                         agentiList.Add(new Agenti
                         {
-                            Tips = values[0],
+                            Tips = values[0],// trīs vērtības tiek piešķirtas atbilstošajām īpašībām, kur Tips tiek piešķirts pirmajai vērtībai (values[0]), Nosaukums otrajai (values[1]) un Adrese trešajai (values[2]) no CSV datnes rindas, kas ir sadalīta ar Split metodi.
                             Nosaukums = values[1],
                             Adrese = values[2]
                         });
